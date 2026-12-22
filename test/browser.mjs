@@ -23,6 +23,8 @@ try {
     // 放自己的檔案
     await p.locator('.drop input').nth(0).setInputFiles(fileURLToPath(new URL('../site/demo/history.csv', import.meta.url))); await p.locator('.drop input').nth(1).setInputFiles({ name: '本週.csv', mimeType: 'text/csv', buffer: Buffer.from('廠商名稱,發票號碼,付款金額,收款帳號\n<img src=x onerror=alert(1)>,A-10001,100,1\n<img src=x onerror=alert(1)>,A-10001,100,1\n壞掉的列,X,一百,2\n') });
     await p.getByRole('button', { name: '開始檢查' }).click(); await p.waitForSelector('text=有 1 列看不懂'); const sk = p.getByRole('button', { name: '跳過動畫' }); if (await sk.isVisible()) await sk.click().catch(() => {}); await p.waitForSelector('text=先別付這 1 筆'); ok((await p.locator('.proof img, .card img').count()) === 0, '檔案內容不能變成網頁'); await wide('自己的檔案');
+    // 只放以前付過的：健檢
+    await p.reload(); await p.locator('.drop input').nth(0).setInputFiles({ name: '去年.csv', mimeType: 'text/csv', buffer: Buffer.from('廠商名稱,發票號碼,付款日期,付款金額\n甲乙工業,A-10001,2026-01-05,100\n甲乙工業,A10001,2026-02-05,100\n丙丁貿易,B-7,2026-02-05,55\n') }); await p.getByRole('button', { name: '檢查以前有沒有付錯' }).click(); if (await sk.isVisible()) await sk.click().catch(() => {}); await p.waitForSelector('text=可能已經付錯 100'); await p.getByRole('button', { name: '要追回', exact: true }).click(); const [d2] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: '下載要追回的清單' }).click()]); ok(readFileSync(await d2.path(), 'utf8').trim().split('\r\n').length === 2, '要追回的清單一筆'); await wide('健檢');
     // 考考它
     await p.goto(U + '#attack'); await p.waitForSelector('.verdict'); await wide('考考它'); ok(/擋下來了/.test(await p.textContent('.verdict')), '原封不動要擋');
     await p.getByRole('button', { name: '0 換成 O' }).click(); ok(/擋下來了/.test(await p.textContent('.verdict')), 'O/0 要擋'); await shot('attack');

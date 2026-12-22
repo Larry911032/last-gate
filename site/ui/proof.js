@@ -31,11 +31,11 @@ export function proof(result, alert, { decision, decide, report }) {
   const b = result.rows[alert.row], a = alert.other === null || alert.other === undefined ? null : result.rows[alert.other];
   const act = (v, label, cls) => h('button', { class: 'btn ' + cls, 'aria-pressed': String(decision === v), onclick: () => decide(alert, v) }, decision === v ? '✓ ' + label : label);
   return h('article', { class: 'proof' },
-    h('div', { class: 'head' }, h('h2', {}, alert.title), h('span', { class: 'sure' }, `${LEVEL[alert.level]}，把握 ${Math.min(99, Math.round(alert.score * 100))}%`)),
+    h('div', { class: 'head' }, h('h2', {}, alert.title), h('span', { class: 'sure' }, `${result.audit && alert.level === 'hold' ? '很可疑' : LEVEL[alert.level]}，把握 ${Math.min(99, Math.round(alert.score * 100))}%`)),
     compare(a, b, alert),
     alert.group?.length > 2 && h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, ['單號', '付款日期', '金額'].map((x) => h('th', {}, x)))), h('tbody', {}, alert.group.map((i) => { const r = result.rows[i]; return h('tr', {}, h('td', {}, r.inv || '沒寫'), h('td', {}, fmtDate(r.payDate)), h('td', { class: 'n' }, fmtMoney(r.amount))); })))),
     h('div', { class: 'reasons' }, h('div', {}, h('h3', {}, '為什麼擋下來'), h('ul', {}, alert.why.map((x) => h('li', {}, x)))), h('div', { class: 'but' }, h('h3', {}, '反過來想'), alert.but.length ? h('ul', {}, alert.but.map((x) => h('li', {}, x))) : h('p', {}, '找不到替它說話的理由。'))),
     h('p', { class: 'next' }, alert.action),
-    h('div', { class: 'row actions' }, act('stop', '不要付', 'stop'), act('pass', '沒問題，放行', ''), h('button', { class: 'btn lite', onclick: () => report(alert) }, '擋錯了，回報')),
+    h('div', { class: 'row actions' }, act('stop', result.audit ? '要追回' : '不要付', 'stop'), act('pass', result.audit ? '沒有付錯' : '沒問題，放行', ''), h('button', { class: 'btn lite', onclick: () => report(alert) }, '擋錯了，回報')),
     alert.features && whyBars(alert.features));
 }

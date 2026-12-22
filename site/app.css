@@ -60,6 +60,7 @@ main { padding: clamp(24px, 4vw, 52px) clamp(16px, 4vw, 48px) 72px; max-width: 1
 .drop { display: grid; gap: 4px; padding: 22px; background: var(--white); border: 1.5px dashed var(--ink-2); cursor: pointer; border-radius: 4px; }
 .drop:hover, .drop.over { background: #eef2fb; border-style: solid; } .drop.done { border-style: solid; }
 .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; } .drop:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.maps { display: grid; gap: 12px; }
 .map { background: var(--white); border: 1.5px solid var(--ink); padding: 18px 20px; } .map .cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; } .map label { display: grid; gap: 2px; font-size: .92rem; }
 .warn { background: var(--yellow); border: 1.5px solid var(--ochre); padding: 10px 14px; border-radius: 4px; } .bad { background: var(--pink); border-color: var(--seal); }
 

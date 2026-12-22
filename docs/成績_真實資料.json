@@ -1,0 +1,94 @@
+{
+ "rows": 189470,
+ "vendors": 26166,
+ "totalUSD": 490277625,
+ "audit": {
+  "seconds": 4.7,
+  "hold": 3044,
+  "holdUSD": 6648628,
+  "exact": 2251,
+  "exactUSD": 5764864,
+  "nearMiss": 560,
+  "nearMissUSD": 383951,
+  "check": 769,
+  "cards": 1631
+ },
+ "selfCorrected": {
+  "n": 1,
+  "caught": 1
+ },
+ "weekly": [
+  {
+   "payments": 4087,
+   "hold": 119,
+   "check": 31,
+   "cards": 88,
+   "seconds": 4.6
+  },
+  {
+   "payments": 4526,
+   "hold": 153,
+   "check": 26,
+   "cards": 77,
+   "seconds": 4.8
+  },
+  {
+   "payments": 4706,
+   "hold": 184,
+   "check": 19,
+   "cards": 86,
+   "seconds": 5
+  },
+  {
+   "payments": 4534,
+   "hold": 145,
+   "check": 36,
+   "cards": 136,
+   "seconds": 6.3
+  },
+  {
+   "payments": 4018,
+   "hold": 57,
+   "check": 30,
+   "cards": 78,
+   "seconds": 4.2
+  }
+ ],
+ "planted": {
+  "一模一樣": {
+   "n": 100,
+   "hold": 97,
+   "check": 0
+  },
+  "後面多字母": {
+   "n": 100,
+   "hold": 85,
+   "check": 0
+  },
+  "O 和 0 看錯": {
+   "n": 100,
+   "hold": 89,
+   "check": 7
+  },
+  "兩碼對調": {
+   "n": 100,
+   "hold": 78,
+   "check": 10
+  },
+  "少一碼": {
+   "n": 100,
+   "hold": 79,
+   "check": 8
+  },
+  "加了符號": {
+   "n": 100,
+   "hold": 89,
+   "check": 3
+  }
+ },
+ "plantedTotal": {
+  "n": 600,
+  "caught": 545,
+  "hold": 517
+ }
+}

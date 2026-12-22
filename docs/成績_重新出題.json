@@ -1,0 +1,227 @@
+{
+ "note": "模擬資料。出題的人和寫程式的人是同一個 AI，真實公司的成績可能比較差。",
+ "total": {
+  "companies": 60,
+  "runRows": 12611,
+  "clean": 9971,
+  "falseHold": 6,
+  "falseCheck": 23,
+  "excelFalse": 29,
+  "sheetFalse": 1926,
+  "booksFalse": 30,
+  "errors": 2640,
+  "hold": 2129,
+  "check": 167,
+  "excel": 280,
+  "books": 482,
+  "sheet": 762,
+  "recall": 87,
+  "recallHold": 80.6,
+  "excelRecall": 10.6,
+  "booksRecall": 18.3,
+  "sheetRecall": 28.9,
+  "sheetFalsePer1000": 193.2,
+  "precisionHold": 99.7,
+  "falsePer1000": 2.9
+ },
+ "kinds": {
+  "exact_reentry": {
+   "name": "同一張帳單輸入兩次",
+   "n": 120,
+   "hold": 115,
+   "check": 5,
+   "excel": 120,
+   "books": 120,
+   "sheet": 120
+  },
+  "punctuation": {
+   "name": "單號符號、空格不同",
+   "n": 120,
+   "hold": 115,
+   "check": 5,
+   "excel": 0,
+   "books": 0,
+   "sheet": 36
+  },
+  "prefix_drop": {
+   "name": "少打前面的英文字",
+   "n": 120,
+   "hold": 112,
+   "check": 1,
+   "excel": 0,
+   "books": 0,
+   "sheet": 34
+  },
+  "ocr": {
+   "name": "掃描認錯字（O/0、I/1、S/5）",
+   "n": 120,
+   "hold": 118,
+   "check": 2,
+   "excel": 0,
+   "books": 0,
+   "sheet": 24
+  },
+  "digit_swap": {
+   "name": "單號兩碼對調",
+   "n": 120,
+   "hold": 111,
+   "check": 2,
+   "excel": 0,
+   "books": 1,
+   "sheet": 32
+  },
+  "digit_drop": {
+   "name": "單號少打一碼",
+   "n": 120,
+   "hold": 111,
+   "check": 3,
+   "excel": 0,
+   "books": 0,
+   "sheet": 39
+  },
+  "resend_letter": {
+   "name": "重寄的帳單，後面多一個字母",
+   "n": 120,
+   "hold": 107,
+   "check": 0,
+   "excel": 0,
+   "books": 0,
+   "sheet": 37
+  },
+  "second_record": {
+   "name": "同一家建了兩個廠商編號",
+   "n": 120,
+   "hold": 115,
+   "check": 5,
+   "excel": 40,
+   "books": 0,
+   "sheet": 13
+  },
+  "tax_added": {
+   "name": "一筆含稅、一筆未稅",
+   "n": 120,
+   "hold": 120,
+   "check": 0,
+   "excel": 0,
+   "books": 120,
+   "sheet": 120
+  },
+  "no_number": {
+   "name": "第二次沒寫單號",
+   "n": 120,
+   "hold": 87,
+   "check": 3,
+   "excel": 0,
+   "books": 1,
+   "sheet": 32
+  },
+  "wrong_date": {
+   "name": "發票日期也打錯（new）",
+   "n": 120,
+   "hold": 111,
+   "check": 6,
+   "excel": 120,
+   "books": 120,
+   "sheet": 120
+  },
+  "two_typos": {
+   "name": "單號錯兩個地方（new）",
+   "n": 120,
+   "hold": 50,
+   "check": 36,
+   "excel": 0,
+   "books": 0,
+   "sheet": 32
+  },
+  "abbreviation": {
+   "name": "廠商寫成縮寫、換了編號（new）",
+   "n": 120,
+   "hold": 119,
+   "check": 1,
+   "excel": 0,
+   "books": 0,
+   "sheet": 1
+  },
+  "shipping_added": {
+   "name": "第二次多加了運費（new）",
+   "n": 120,
+   "hold": 119,
+   "check": 1,
+   "excel": 0,
+   "books": 120,
+   "sheet": 120
+  },
+  "statement": {
+   "name": "單張付過，月底對帳單又整包付一次（new）",
+   "n": 120,
+   "hold": 62,
+   "check": 0,
+   "excel": 0,
+   "books": 0,
+   "sheet": 1
+  },
+  "account_swap": {
+   "name": "收款帳號被換掉",
+   "n": 120,
+   "hold": 120,
+   "check": 0,
+   "excel": 0,
+   "books": 0,
+   "sheet": 0
+  },
+  "account_typo": {
+   "name": "收款帳號打錯一碼（new）",
+   "n": 120,
+   "hold": 120,
+   "check": 0,
+   "excel": 0,
+   "books": 0,
+   "sheet": 0
+  },
+  "lookalike": {
+   "name": "名字很像的假廠商",
+   "n": 120,
+   "hold": 120,
+   "check": 0,
+   "excel": 0,
+   "books": 0,
+   "sheet": 1
+  },
+  "brand_new_fake": {
+   "name": "完全沒看過的假廠商（new）",
+   "n": 120,
+   "hold": 0,
+   "check": 0,
+   "excel": 0,
+   "books": 0,
+   "sheet": 0
+  },
+  "extra_zero_ref": {
+   "name": "付款比帳單多一個 0",
+   "n": 120,
+   "hold": 120,
+   "check": 0,
+   "excel": 0,
+   "books": 0,
+   "sheet": 0
+  },
+  "extra_zero": {
+   "name": "多一個 0，沒有帳單金額可對",
+   "n": 120,
+   "hold": 0,
+   "check": 69,
+   "excel": 0,
+   "books": 0,
+   "sheet": 0
+  },
+  "decimal": {
+   "name": "小數點掉了，變 100 倍",
+   "n": 120,
+   "hold": 77,
+   "check": 28,
+   "excel": 0,
+   "books": 0,
+   "sheet": 0
+  }
+ }
+}

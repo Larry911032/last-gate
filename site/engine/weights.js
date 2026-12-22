@@ -1,0 +1,25 @@
+// 由 tools/train.mjs 產生，請勿手改。訓練對數 498184，其中真的重複 2598。
+export const WEIGHTS = {
+  "bias": 3.679,
+  "inv_exact": 5.664,
+  "inv_confus": 4.535,
+  "inv_suffix": 5.501,
+  "inv_typo": 2.051,
+  "inv_sub": -4.106,
+  "inv_missing": -2.828,
+  "inv_seq": -7.157,
+  "inv_diff": -3.66,
+  "vendor_diff": -7.93,
+  "amt_tax": 1.648,
+  "amt_near": -4.675,
+  "amt_other": -9.213,
+  "invdate_same": 2.857,
+  "invdate_far": -2.093,
+  "pay_near": -1.715,
+  "recurring": -4.785,
+  "installment": -11.399,
+  "vendor_repeat": -2.638,
+  "inv_reused": -7.128,
+  "common_amt": -3.218,
+  "round_amt": -0.967
+};

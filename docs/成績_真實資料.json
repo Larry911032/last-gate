@@ -3,15 +3,15 @@
  "vendors": 26166,
  "totalUSD": 490277625,
  "audit": {
-  "seconds": 4.7,
-  "hold": 3044,
-  "holdUSD": 6648628,
+  "seconds": 6.2,
+  "hold": 3050,
+  "holdUSD": 6652609,
   "exact": 2251,
   "exactUSD": 5764864,
   "nearMiss": 560,
   "nearMissUSD": 383951,
-  "check": 769,
-  "cards": 1631
+  "check": 775,
+  "cards": 1642
  },
  "selfCorrected": {
   "n": 1,
@@ -23,35 +23,35 @@
    "hold": 119,
    "check": 31,
    "cards": 88,
-   "seconds": 4.6
+   "seconds": 6
   },
   {
    "payments": 4526,
-   "hold": 153,
-   "check": 26,
-   "cards": 77,
-   "seconds": 4.8
+   "hold": 154,
+   "check": 25,
+   "cards": 76,
+   "seconds": 6.2
   },
   {
    "payments": 4706,
    "hold": 184,
-   "check": 19,
-   "cards": 86,
-   "seconds": 5
+   "check": 20,
+   "cards": 87,
+   "seconds": 6.2
   },
   {
    "payments": 4534,
-   "hold": 145,
+   "hold": 146,
    "check": 36,
    "cards": 136,
-   "seconds": 6.3
+   "seconds": 7
   },
   {
    "payments": 4018,
    "hold": 57,
    "check": 30,
    "cards": 78,
-   "seconds": 4.2
+   "seconds": 4.8
   }
  ],
  "planted": {

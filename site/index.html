@@ -1,1 +1,34 @@
-<!doctype html><meta charset=utf-8><title>project-next</title><p>施工中
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最後一關 LastGate：匯款前擋下重複付、付錯人、付錯數字</title>
+<meta name="description" content="把這次要付的清單丟進來，幾秒內找出重複付、收款帳號被換掉、多打一個 0。資料不離開你的電腦。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#23327a">
+<meta property="og:title" content="最後一關 LastGate">
+<meta property="og:description" content="匯款前，擋下重複付、付錯人、付錯數字。">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="top">
+  <a class="brand" href="#check"><span class="seal" aria-hidden="true">關</span><b>最後一關</b></a>
+  <nav aria-label="主選單">
+    <a href="#check">檢查付款</a><a href="#attack">考考它</a><a href="#help">客服</a><a href="#score">成績單</a><a href="#plan">方案</a>
+  </nav>
+</header>
+<div id="notice" role="status" aria-live="polite"></div>
+<main id="main" tabindex="-1"><noscript>這個網頁需要開啟 JavaScript 才能計算。</noscript></main>
+<footer class="foot">
+  <p>示範資料、公司名稱、帳號都是電腦編出來的。目前還沒有真實客戶。</p>
+  <p><a href="https://github.com/Larry911032/last-gate">原始碼與說明</a></p>
+</footer>
+<script type="module" src="ui/app.js"></script>
+</body>
+</html>

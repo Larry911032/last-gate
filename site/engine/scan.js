@@ -123,6 +123,7 @@ export function candidatePairs(rows, ctx, isTarget) {
   const pairs = new Map();
   const add = (x, y) => {
     if (x === y || x.amount <= 0 || y.amount <= 0) return;
+    if (x.cur && y.cur && x.cur !== y.cur) return; // 幣別不同，數字一樣也沒意義
     const [a, b] = x.i < y.i ? [x, y] : [y, x];
     if (!isTarget(a) && !isTarget(b)) return;
     pairs.set(a.i * rows.length + b.i, [a, b]);
@@ -319,7 +320,7 @@ function scanPayee(rows, ctx, isTarget, out) {
 function scanStatement(rows, ctx, isTarget, out, taken) {
   for (const r of rows) {
     if (r.kind !== 'run' || r.amount <= 0 || taken.has(r.i)) continue;
-    const h = (ctx.byCl.get(ctx.cl[r.i]) || []).filter((x) => x.kind === 'history' && x.amount > 0 && (r.payDate === null || x.payDate === null || r.payDate - x.payDate <= 150)).sort((a, b) => (a.payDate ?? 0) - (b.payDate ?? 0)).slice(-120);
+    const h = (ctx.byCl.get(ctx.cl[r.i]) || []).filter((x) => x.kind === 'history' && x.amount > 0 && (x.cur || '') === (r.cur || '') && (r.payDate === null || x.payDate === null || r.payDate - x.payDate <= 150)).sort((a, b) => (a.payDate ?? 0) - (b.payDate ?? 0)).slice(-120);
     if (h.length < 2) continue;
     let hit = null, near = 0;
     for (let i = 0; i < h.length; i++) {
@@ -350,7 +351,7 @@ function amountStats(ctx, c, histOnly) {
   const cache = (ctx.amtCache ??= new Map()), k = c + (histOnly ? '|h' : '|a');
   let st = cache.get(k);
   if (!st) {
-    const l = (ctx.byCl.get(c) || []).filter((x) => x.amount > 0 && (!histOnly || x.kind === 'history'));
+    const l = (ctx.byCl.get(c.split('\u0002')[0]) || []).filter((x) => x.amount > 0 && (!histOnly || x.kind === 'history') && (x.cur || '') === c.split('\u0002')[1]);
     st = { v: Float64Array.from(l, (x) => x.amount).sort(), by: new Map(l.map((x) => [x.amount, x])) };
     cache.set(k, st);
   }
@@ -372,7 +373,7 @@ function scanAmount(rows, ctx, isTarget, out) {
       out.alerts.push({ type: 'amount', level: 'hold', score: zero || swap ? 0.98 : 0.88, row: r.i, other: null, atRisk: Math.max(d, 0) || Math.abs(d), title: '付款金額跟帳單不一樣', why, but: isTax(r.amount, r.ref) ? ['剛好差 5%，可能是含稅和未稅'] : [], action: '以帳單為準，改好金額再付。' });
       continue;
     }
-    const st = amountStats(ctx, ctx.cl[r.i], r.kind === 'run');
+    const st = amountStats(ctx, ctx.cl[r.i] + '\u0002' + (r.cur || ''), r.kind === 'run');
     // 健檢時自己也在名單裡，拿掉自己再算
     const n = st.v.length - (r.kind === 'run' ? 0 : 1);
     if (n < 5) continue;
@@ -419,16 +420,20 @@ export function scan(history, run, { pack = DEFAULT_PACK } = {}) {
   for (const a of out.alerts) if (a.type === 'dup') push(per, ctx.cl[a.row] + '|' + a.level, a);
   for (const [k, l] of per) if (l.length >= 8) l.forEach((a, n) => { a.stack = k; a.stackSize = l.length; a.stackTop = n === 0; });
   const target = rows.filter(isTarget);
+  // 不同幣別不能直接加，金額只加最常見的那一種，其他另外列
+  const curs = new Map(); for (const r of target) curs.set(r.cur || '', (curs.get(r.cur || '') || 0) + 1);
+  const main = [...curs].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
   const worst = new Map();
   for (const a of out.alerts) if (!worst.has(a.row)) worst.set(a.row, a);
   return {
     rows, alerts: out.alerts, settled: out.settled, audit, pack: pack.id,
     stats: {
       history: history.length, run: run.length, checked: target.length,
-      total: target.reduce((s, r) => s + Math.max(0, r.amount ?? 0), 0),
+      cur: main, otherCur: [...curs.keys()].filter((c) => c !== main),
+      total: target.filter((r) => (r.cur || '') === main).reduce((s, r) => s + Math.max(0, r.amount ?? 0), 0),
       hold: [...worst.values()].filter((a) => a.level === 'hold').length,
       check: [...worst.values()].filter((a) => a.level === 'check').length,
-      atRisk: [...worst.values()].filter((a) => a.level === 'hold').reduce((s, a) => s + a.atRisk, 0),
+      atRisk: [...worst.values()].filter((a) => a.level === 'hold' && (rows[a.row].cur || '') === main).reduce((s, a) => s + a.atRisk, 0),
       cards: out.alerts.filter((a) => !a.stack || a.stackTop).length,
       ms: performance.now() - t0,
     },

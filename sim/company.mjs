@@ -10,7 +10,7 @@ const EN2 = ['Tooling', 'Bearings', 'Polymers', 'Drives', 'Freight', 'Coatings',
 const ES = ['Co., Ltd.', 'GmbH', 'Inc.', 'Ltd.'];
 const day0 = Math.round(Date.UTC(2025, 11, 1) / 864e5);
 
-export function makeCompany(seed, { vendors = 60, months = 12, errors = 30, runDays = 10, rate = 1, contracts = 3, dirty = false } = {}) {
+export function makeCompany(seed, { vendors = 60, months = 12, errors = 30, runDays = 10, rate = 1, contracts = 3, dirty = false, kindsOnly = null, oneCur = false } = {}) {
   const R = rng(seed);
   const vs = [], used = new Set();
   for (let i = 0; i < vendors; i++) {
@@ -24,7 +24,7 @@ export function makeCompany(seed, { vendors = 60, months = 12, errors = 30, runD
       base: Math.round(Math.exp(R.norm() * 0.9 + (kind === 'rent' ? 10.6 : 10.2))), unit: R.pick([85, 120, 340, 450, 1200, 2600]) * 100,
       style: dirty ? R.pick(['tw', 'inv', 'num', 'ym', 'short', 'short', 'po', 'none', 'none']) : foreign ? R.pick(['inv', 'num', 'ym']) : R.pick(['tw', 'tw', 'tw', 'inv', 'none']),
       seq: R.int(300, 9800), sh: R.int(1, 240), po: 'PO' + R.digits(5),
-      per: R.int(1, 5) * rate, cur: foreign ? 'USD' : 'TWD', terms: R.pick([15, 30, 30, 45, 60]),
+      per: R.int(1, 5) * rate, cur: foreign && !oneCur ? 'USD' : 'TWD', terms: R.pick([15, 30, 30, 45, 60]),
       phone: foreign ? '+00 ' + R.digits(8) : '0' + R.int(2, 8) + '-0000-' + R.digits(4),
     });
   }
@@ -81,7 +81,7 @@ export function makeCompany(seed, { vendors = 60, months = 12, errors = 30, runD
   const isRun = (r) => r.payDate >= runStart;
   const pool = base.filter((r) => r.amount > 0 && !r.truth && !isRun(r) && r.payDate > runStart - 150);
   const inject = [];
-  const kinds = R.shuffle(Array.from({ length: errors }, (_, i) => KINDS[i % KINDS.length]));
+  const kinds = R.shuffle(Array.from({ length: errors }, (_, i) => (kindsOnly ?? KINDS)[i % (kindsOnly ?? KINDS).length]));
   const touched = new Set();
   for (const k of kinds) {
     const src = R.pick(pool.filter((r) => !touched.has(r)));

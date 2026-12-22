@@ -1,0 +1,1 @@
+{ "name": "最後一關 LastGate", "short_name": "最後一關", "start_url": "./", "display": "standalone", "background_color": "#e6eee9", "theme_color": "#23327a", "lang": "zh-Hant", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

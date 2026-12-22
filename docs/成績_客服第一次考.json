@@ -1,0 +1,128 @@
+{
+ "n": 40,
+ "right": 16,
+ "handed": 22,
+ "wrong": 2,
+ "list": [
+  {
+   "q": "檔案會不會傳到你們那邊",
+   "want": "upload",
+   "got": null
+  },
+  {
+   "q": "你們看得到我們公司的帳嗎",
+   "want": "upload",
+   "got": "worth"
+  },
+  {
+   "q": "我要先從 ERP 匯出什麼",
+   "want": "file",
+   "got": null
+  },
+  {
+   "q": "csv 可以嗎",
+   "want": "file",
+   "got": null
+  },
+  {
+   "q": "需要哪些欄位",
+   "want": "file",
+   "got": null
+  },
+  {
+   "q": "出現舊版格式的錯誤",
+   "want": "xls",
+   "got": null
+  },
+  {
+   "q": "這筆明明沒問題卻被擋",
+   "want": "release",
+   "got": null
+  },
+  {
+   "q": "它誤判了要按哪裡",
+   "want": "release",
+   "got": null
+  },
+  {
+   "q": "漏掉一筆怎麼回報",
+   "want": "miss",
+   "got": null
+  },
+  {
+   "q": "廠商說換銀行了要怎麼查證",
+   "want": "bank",
+   "got": null
+  },
+  {
+   "q": "供應商寄信說改帳戶",
+   "want": "bank",
+   "got": null
+  },
+  {
+   "q": "錢已經匯出去了怎麼辦",
+   "want": "recover",
+   "got": null
+  },
+  {
+   "q": "重複付的可以請對方退嗎",
+   "want": "recover",
+   "got": null
+  },
+  {
+   "q": "一個月多少",
+   "want": "price",
+   "got": null
+  },
+  {
+   "q": "有免費的嗎",
+   "want": "price",
+   "got": null
+  },
+  {
+   "q": "事務所版價格",
+   "want": "price",
+   "got": null
+  },
+  {
+   "q": "我們才十個人用得到嗎",
+   "want": "worth",
+   "got": null
+  },
+  {
+   "q": "一年付三千萬值得買嗎",
+   "want": "worth",
+   "got": null
+  },
+  {
+   "q": "鼎新就有重複檢查了",
+   "want": "erp",
+   "got": null
+  },
+  {
+   "q": "跟我們的會計系統差在哪",
+   "want": "erp",
+   "got": null
+  },
+  {
+   "q": "會不會漏",
+   "want": "accuracy",
+   "got": null
+  },
+  {
+   "q": "會直接把款項退掉嗎",
+   "want": "stop",
+   "got": null
+  },
+  {
+   "q": "它有連到網路銀行嗎",
+   "want": "stop",
+   "got": null
+  },
+  {
+   "q": "你們公司在哪裡",
+   "want": null,
+   "got": "worth"
+  }
+ ]
+}

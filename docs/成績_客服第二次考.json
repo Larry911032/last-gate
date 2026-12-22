@@ -1,0 +1,43 @@
+{
+ "n": 32,
+ "right": 25,
+ "handed": 4,
+ "wrong": 3,
+ "list": [
+  {
+   "q": "會不會有人偷看我的檔案",
+   "want": "upload",
+   "got": "file"
+  },
+  {
+   "q": "要放什麼進去",
+   "want": "file",
+   "got": null
+  },
+  {
+   "q": "Excel 可以直接用嗎",
+   "want": "file",
+   "got": null
+  },
+  {
+   "q": "檔案是 xls 讀不到",
+   "want": "xls",
+   "got": null
+  },
+  {
+   "q": "發現去年重複付了一筆",
+   "want": "recover",
+   "got": null
+  },
+  {
+   "q": "有沒有推薦的會計師",
+   "want": null,
+   "got": "log"
+  },
+  {
+   "q": "可以分期付款嗎",
+   "want": null,
+   "got": "stop"
+  }
+ ]
+}

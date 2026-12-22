@@ -1,0 +1,12 @@
+// 客服考題：換一種說法問，看答得對不對。null 代表應該轉給真人。
+import { writeFileSync, existsSync } from 'node:fs';
+import { answer } from '../site/engine/support.js';
+const Q = [['檔案會不會傳到你們那邊', 'upload'], ['老闆擔心付款資料外洩', 'upload'], ['你們看得到我們公司的帳嗎', 'upload'], ['我要先從 ERP 匯出什麼', 'file'], ['csv 可以嗎', 'file'], ['需要哪些欄位', 'file'], ['xls 開不起來', 'xls'], ['出現舊版格式的錯誤', 'xls'], ['這筆明明沒問題卻被擋', 'release'], ['它誤判了要按哪裡', 'release'], ['有一筆重複的它沒發現', 'miss'], ['漏掉一筆怎麼回報', 'miss'], ['廠商說換銀行了要怎麼查證', 'bank'], ['供應商寄信說改帳戶', 'bank'], ['錢已經匯出去了怎麼辦', 'recover'], ['重複付的可以請對方退嗎', 'recover'], ['一個月多少', 'price'], ['有免費的嗎', 'price'], ['事務所版價格', 'price'], ['我們才十個人用得到嗎', 'worth'], ['一年付三千萬值得買嗎', 'worth'], ['鼎新就有重複檢查了', 'erp'], ['跟我們的會計系統差在哪', 'erp'], ['直接丟給 ChatGPT 不行嗎', 'chatgpt'], ['準確率多少', 'accuracy'], ['會不會漏', 'accuracy'], ['會計師要看紀錄怎麼給', 'log'], ['查帳時怎麼證明有檢查過', 'log'], ['出差沒網路能用嗎', 'offline'], ['會直接把款項退掉嗎', 'stop'], ['它有連到網路銀行嗎', 'stop'],
+  ['可以開發票嗎', null], ['你們公司在哪裡', null], ['可以幫我報稅嗎', null], ['我想退訂', null], ['有手機 App 嗎', null], ['可以改成日文介面嗎', null], ['我要找真人', null], ['系統當掉了', null], ['可以辨識紙本發票照片嗎', null]];
+// 第二份：看過第一份的錯題、改完之後才出的新題目
+const Q2 = [['資料會存在雲端嗎', 'upload'], ['用這個安全嗎', 'upload'], ['會不會有人偷看我的檔案', 'upload'], ['要放什麼進去', 'file'], ['Excel 可以直接用嗎', 'file'], ['檔案是 xls 讀不到', 'xls'], ['不該擋的被擋了', 'release'], ['擋錯要怎麼放行', 'release'], ['有問題的那筆它沒抓到', 'miss'], ['對方通知換帳號是不是詐騙', 'bank'], ['怎麼確認新帳戶是真的', 'bank'], ['匯錯了要得回來嗎', 'recover'], ['發現去年重複付了一筆', 'recover'], ['公司版費用', 'price'], ['要付多少錢', 'price'], ['小公司需要嗎', 'worth'], ['適合哪種規模', 'worth'], ['正航不是有這功能嗎', 'erp'], ['用 Claude 比對不就好了', 'chatgpt'], ['可靠嗎', 'accuracy'], ['錯誤率', 'accuracy'], ['稽核要的報告有嗎', 'log'], ['斷網還能跑嗎', 'offline'], ['會自動取消付款嗎', 'stop'],
+  ['怎麼應徵你們公司', null], ['有沒有推薦的會計師', null], ['可以借我錢嗎', null], ['支援 Mac 嗎', null], ['密碼忘記了', null], ['可以分期付款嗎', null], ['謝謝', null], ['你是誰', null]];
+const SET = process.argv.includes('--second') ? Q2 : Q;
+const r = { n: SET.length, right: 0, handed: 0, wrong: 0, list: [] };
+for (const [q, want] of SET) { const a = answer(q), got = a.how === 'human' ? null : a.id; if (got === want) r.right++; else if (got === null) r.handed++; else { r.wrong++; } if (got !== want) r.list.push({ q, want, got }); }
+console.log(r); const f = process.argv.includes('--second') ? 'docs/成績_客服第二次考.json' : 'docs/成績_客服第一次考.json'; if ((process.argv.includes('--first') || process.argv.includes('--second')) && !existsSync(f)) writeFileSync(f, JSON.stringify(r, null, 1) + '\n');

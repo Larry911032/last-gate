@@ -5,10 +5,17 @@
   "type": "module",
   "description": "付款前的最後一關：在瀏覽器裡擋下重複付、付錯人、付錯數字",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:browser": "node test/browser.mjs",
     "train": "node tools/train.mjs",
-    "exam": "node tools/exam.mjs",
+    "exam": "node tools/exam.mjs --fresh",
     "serve": "node tools/serve.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56"
+  },
+  "license": "SEE LICENSE IN LICENSE"
 }

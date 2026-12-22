@@ -1,5 +1,5 @@
 // 考題。跟訓練用的 company.mjs 是分開寫的：公司型態、單號格式、金額分布、出錯方式都不同，
-// 還故意放進訓練時沒教過的錯法（標 new），以及目前做不到的錯法。
+// 還故意放進訓練時沒教過的錯法，以及目前做不到的錯法。
 import { rng } from './rng.mjs';
 
 const N1 = ['Alder', 'Brackwater', 'Corvane', 'Dunmere', 'Eastholm', 'Fennick', 'Garrowby', 'Hexley', 'Ivorne', 'Jessamy', 'Kilbracken', 'Lorrimer', 'Mossgate', 'Netherfold', 'Orrin', 'Pendrake', 'Quillon', 'Ravensby', 'Stannick', 'Thornquist', 'Umberley', 'Vexford', 'Wrenhall', 'Yarrowby'];
@@ -10,9 +10,9 @@ const Z1 = ['泰鄴', '郁康', '崇岳', '鎧勝', '穎澤', '佑霖', '詠豐'
 export const EXAM_KINDS = {
   exact_reentry: '同一張帳單輸入兩次', punctuation: '單號符號、空格不同', prefix_drop: '少打前面的英文字', ocr: '掃描認錯字（O/0、I/1、S/5）',
   digit_swap: '單號兩碼對調', digit_drop: '單號少打一碼', resend_letter: '重寄的帳單，後面多一個字母', second_record: '同一家建了兩個廠商編號',
-  tax_added: '一筆含稅、一筆未稅', no_number: '第二次沒寫單號', wrong_date: '發票日期也打錯（new）', two_typos: '單號錯兩個地方（new）',
-  abbreviation: '廠商寫成縮寫、換了編號（new）', shipping_added: '第二次多加了運費（new）', statement: '單張付過，月底對帳單又整包付一次（new）',
-  account_swap: '收款帳號被換掉', account_typo: '收款帳號打錯一碼（new）', lookalike: '名字很像的假廠商', brand_new_fake: '完全沒看過的假廠商（new）',
+  tax_added: '一筆含稅、一筆未稅', no_number: '第二次沒寫單號', wrong_date: '發票日期也打錯（沒教過）', two_typos: '單號錯兩個地方（沒教過）',
+  abbreviation: '廠商寫成縮寫、換了編號（沒教過）', shipping_added: '第二次多加了運費（沒教過）', statement: '單張付過，月底對帳單又整包付一次（沒教過）',
+  account_swap: '收款帳號被換掉', account_typo: '收款帳號打錯一碼（沒教過）', lookalike: '名字很像的假廠商', brand_new_fake: '完全沒看過的假廠商（沒教過）',
   extra_zero_ref: '付款比帳單多一個 0', extra_zero: '多一個 0，沒有帳單金額可對', decimal: '小數點掉了，變 100 倍',
 };
 

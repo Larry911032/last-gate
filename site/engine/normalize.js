@@ -167,7 +167,8 @@ export const nameOneOff = (a, b) => {
   return strip(a) !== strip(b) && strip(a).length >= 3;
 };
 
-export const normAcct = (v) => toHalf(v).toUpperCase().replace(/[^0-9A-Z]/g, '');
+/** 帳號：去掉符號和前面的 0（Excel 常吃掉開頭的 0）。變成 9.9E+14 的已經壞掉，當作沒有。 */
+export const normAcct = (v) => (isSciInv(v) ? '' : toHalf(v).toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/^0+/, ''));
 export const normTax = (v) => { const s = toHalf(v).toUpperCase().replace(/[^0-9A-Z]/g, ''); return s.length >= 6 ? s : ''; };
 
 // ---- 備註裡的「這不是重複」線索 ----

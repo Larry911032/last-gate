@@ -42,6 +42,10 @@ test('拆開付、對帳單整包付', () => {
   const s = [131725, 220413, 98177].map((amount, i) => row({ inv: 'K-' + (77120 + i * 391), amount, payDate: 20030 + i }));
   assert.ok(scan(s, [row({ inv: 'STMT-12', amount: 450315, payDate: 20060, invDate: 20050 })]).alerts.some((a) => a.sub === 'statement'));
 });
+test('金額都是同一個單價的倍數時，湊巧加起來一樣不報', () => {
+  const h = Array.from({ length: 40 }, (_, i) => row({ inv: 'S' + (30011 + i * 613), amount: 1250 * (2 + ((i * 7) % 23)), payDate: 20000 + i, invDate: 19980 + i })), total = h.slice(20, 23).reduce((s, r) => s + r.amount, 0);
+  assert.equal(scan(h, [row({ inv: 'T7000123', amount: total, payDate: 20060, invDate: 20055 })]).alerts.filter((a) => a.sub === 'statement').length, 0);
+});
 const hist = [1, 2, 3, 4, 5, 6].map((k) => row({ inv: 'K' + k * 1711, amount: 1000000 + k * 7700, payDate: 19800 + k * 31, invDate: 19770 + k * 31 }));
 test('帳號變了：擋，而且壞帳號不會被學起來', () => {
   const bad = row({ inv: 'K9921', acct: '812-999988887777' }), r = scan(hist, [bad, { ...bad, inv: 'K9950', amount: 555500 }]);

@@ -51,9 +51,9 @@
 | 事後稽核公司 | ✓ | ✓ | 不一定 | 追回金額[抽 10～40%](https://www.tellius.com/resources/blog/best-ap-recovery-audit-p2p-audit-software-2026) | 交給稽核公司 |
 | [QuickBooks 內建提醒](https://www.business-software.com/blog/duplicate-payment-detection/) | ✓ | ✗ | 沒查到 | 含在軟體裡 | 軟體公司 |
 | [免費 Excel 檢查表](https://overpayalert.com/blog/find-duplicate-invoices-in-excel/) | ✓ | 部分 | ✗ | 免費 | 自己 |
-| ChatGPT 這類工具 | 不穩定 | 不穩定 | 不穩定 | 月費 | 要貼給它 |
+| ChatGPT 這類工具 | 沒測 | 沒測 | 沒測 | 免費或月費 | 要貼給它 |
 
-只查公開網頁，沒有實際買來比。Xelix 有而我們沒有的：直接串 ERP、多人簽核、資安認證、真實客戶。
+只查公開網頁，沒有實際買來比。Xelix 有而我們沒有的：自動從 ERP 拿資料、多人分派處理、資安認證、真實客戶。
 
 ## 市場與收費
 
@@ -94,7 +94,7 @@
 - **帳號和金額：** 用寫死的規則，不靠模型猜。
 - **資料安全：** 全部在瀏覽器裡算，網頁設定成不能連到外面，斷網也能用。
 - **零外部套件：** 網頁沒有用任何別人的程式碼，Excel 檔也是自己讀。
-- **測試：** 35 項程式測試，加上 54 項真的打開瀏覽器的檢查（電腦和手機尺寸）。
+- **測試：** 36 項程式測試，加上 54 項真的打開瀏覽器的檢查（電腦和手機尺寸）。
 
 ## 還沒做到
 

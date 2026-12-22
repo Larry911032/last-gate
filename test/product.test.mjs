@@ -36,6 +36,8 @@ test('示範檔真的有 10 筆要擋', () => { const load = (f) => { const t = 
 test('紀錄被改過、刪掉、換順序都查得出來', async () => {
   const mk = async () => { const t = []; for (const a of ['檢查', '不要付', '放行']) await append(t, { act: a, at: '2026-01-01' }); return t; };
   assert.equal(await verify(await mk()), 0); let t = await mk(); t[1].note = '改過'; assert.equal(await verify(t), 2); t = await mk(); t.splice(1, 1); assert.equal(await verify(t), 2); t = await mk(); [t[1], t[2]] = [t[2], t[1]]; assert.equal(await verify(t), 2);
+  // 把第一筆整個換成另一份紀錄的：每一筆自己都對，但接不起來
+  t = await mk(); const o = []; await append(o, { act: '別份紀錄', at: '2025-01-01' }); t[0] = o[0]; assert.equal(await verify(t), 2);
 });
 test('授權碼：真的過，偽造、過期、改方案都不過', async () => {
   const k = await newKey(), c = await issue(k.priv, { to: '測試公司', plan: 'company', until: '2027-01-01' });

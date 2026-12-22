@@ -5,9 +5,11 @@ import { helpPage } from './help.js';
 import { scorePage } from './score.js';
 import { planPage } from './plan.js';
 import { fixedFor } from '../engine/support.js';
-import { check } from '../engine/license.js';
+import { check, PUBLIC_KEY } from '../engine/license.js';
 
-const worker = new Worker('worker.js', { type: 'module' }), wait = new Map(); let seq = 0, plan = 'free';
+const worker = new Worker('worker.js', { type: 'module' }), wait = new Map();
+let seq = 0, plan = PUBLIC_KEY ? 'free' : 'company'; // 還沒開賣，先全部開放，讓人用自己的資料試
+
 worker.onmessage = ({ data }) => { const p = wait.get(data.id); wait.delete(data.id); data.err ? p.no(new Error(data.err)) : p.ok(data.ok); };
 worker.onerror = () => { for (const p of wait.values()) p.no(new Error('計算程式沒有載入，重新整理再試一次')); wait.clear(); };
 const ctx = {

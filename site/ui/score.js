@@ -13,5 +13,5 @@ export async function scorePage() {
       h('div', { class: 'key small' }, h('span', {}, '最後一關'), h('span', {}, `免費 Excel 檢查表的規則（每千筆誤報 ${T.sheetFalsePer1000} 筆）`)),
       h('div', { class: 'scroll' }, h('table', { class: 'hbar' }, h('thead', {}, h('tr', {}, h('th', {}, '錯在哪裡'), h('th', {}, '抓到幾成'), h('th', { class: 'n' }, '我們'), h('th', { class: 'n' }, 'Excel'))), h('tbody', {}, rows.map((r) => h('tr', { title: `${r.name}：我們 ${r.us}%，Excel 規則 ${r.free}%` }, h('td', {}, r.name), h('td', { class: 'cell' }, bar(r.us), bar(r.free)), h('td', { class: 'n' }, r.us + '%'), h('td', { class: 'n' }, r.free + '%')))))), h('p', { class: 'small soft' }, '標「沒教過」的，訓練資料裡沒有這種錯法。')),
     h('section', { class: 'sec' }, h('h2', {}, '自動客服'), h('p', {}, `換 ${d.support.n} 種沒看過的問法來問：答對 ${d.support.right} 題，沒把握轉給真人 ${d.support.handed} 題，答錯 ${d.support.wrong} 題。它只會從寫好的說明裡挑，不會自己編。`)),
-    h('section', { class: 'sec' }, h('h2', {}, '它做不到的'), h('ul', {}, ['完全沒付過的假廠商，它看不出來。這要靠新廠商審核。', '沒寫單號、金額又改過的重複帳單，會漏。', '供應商和員工串通，每一張單據都是真的，它不會知道。', '它不連銀行，不會自己擋下匯款。最後按付款的人還是你。', '還沒有任何真實公司用過。'].map((x) => h('li', {}, '— ' + x)))));
+    h('section', { class: 'sec' }, h('h2', {}, '它做不到的'), h('ul', {}, ['完全沒付過的假廠商，它分不出真假，只會列出「第一次付的」請你查。', '沒寫單號、金額又改過的重複帳單，會漏。', '供應商和員工串通，每一張單據都是真的，它不會知道。', '它不連銀行，不會自己擋下匯款。最後按付款的人還是你。', '還沒有任何真實公司用過。'].map((x) => h('li', {}, '— ' + x)))));
 }

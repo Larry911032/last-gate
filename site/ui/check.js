@@ -25,7 +25,7 @@ export function checkPage(ctx) {
   state.view = view;
   const idle = makeFlow(canvas, ['河晟精密', '群曜包材', '禾鉅五金', '沐川物流', '晉澄化工', '宥盛模具', '嵐谷企業', '瑞杉塑膠', '昕越電機', '朔風鋼鐵', '霽光印刷', '翊田環保', '柏逸資訊', '泓岳實業'].map((name, i) => ({ name, amt: fmtMoney([1286400, 279500, 86315, 4212000, 33000, 742050, 1920000, 518840, 97500, 260000, 1450000, 68020, 384000, 905560][i] * 10), level: i === 2 || i === 5 ? 'hold' : '' })));
   const draw = () => (state.flow ? state.flow.frame(state.flow.total) : idle.frame(2.1));
-  requestAnimationFrame(draw); addEventListener('resize', () => { if (canvas.isConnected && !state.playing) draw(); }); document.fonts?.ready.then(() => !state.playing && draw());
+  requestAnimationFrame(draw); addEventListener('resize', () => { if (canvas.isConnected && !state.playing) draw(); }); Promise.all(['800 20px Head', '16px Hand'].map((f) => document.fonts?.load(f, '停0'))).then(() => !state.playing && draw()).catch(() => {});
 
   async function demo() {
     demoBtn.disabled = true;
@@ -56,7 +56,7 @@ export function checkPage(ctx) {
 
   function results() {
     const r = state.result, s = r.stats, cur = s.cur && s.cur !== 'TWD' ? s.cur + ' ' : '', unit = cur ? '' : ' 元';
-    if (!r.alerts.length) { fill(out, h('div', { class: 'proof' }, h('h2', {}, '這批沒看到問題'), h('p', {}, `檢查了 ${num(s.checked)} 筆。這不代表一定沒錯：完全沒付過的假廠商、沒寫單號又改過金額的重複帳單，它看不出來。`))); return; }
+    if (!r.alerts.length) { fill(out, firstTime(r), h('div', { class: 'proof' }, h('h2', {}, '這批沒看到問題'), h('p', {}, `檢查了 ${num(s.checked)} 筆。這不代表一定沒錯：完全沒付過的假廠商、沒寫單號又改過金額的重複帳單，它看不出來。`))); return; }
     const list = h('div', { class: 'list', role: 'group', 'aria-label': '被擋下來的付款' }), pane = h('div', { id: 'pane' }), finish = h('div', { class: 'finish' });
     const paint = () => {
       const open = state.open ?? new Set(), cards = r.alerts.filter((a) => !a.stack || a.stackTop || open.has(a.stack));
@@ -70,8 +70,13 @@ export function checkPage(ctx) {
     };
     const log = (act, pay, note) => append(state.trail, { act, pay, note });
     async function decide(a, v) { const x = r.rows[a.row], was = state.decisions.get(a.row); if (was === v) state.decisions.delete(a.row); else state.decisions.set(a.row, v); await log(was === v ? '改回未決定' : v === 'stop' ? '不要付' : '放行', `${x.vendor} ${x.inv} ${fmtMoney(x.amount)}`, a.title); paint(); }
-    fill(out, h('h2', {}, r.audit ? `可能已經付錯 ${cur}${fmtMoney(s.atRisk)}${unit}` : `先別付這 ${num(s.hold)} 筆，可能賠掉 ${cur}${fmtMoney(s.atRisk)}${unit}`), h('p', { class: 'soft' }, `這批共 ${cur}${fmtMoney(s.total)}${unit}，跟 ${num(s.history)} 筆以前的付款比過，花 ${(s.ms / 1000).toFixed(2)} 秒。${s.otherCur.length ? `另外有 ${s.otherCur.map((c) => c || '沒寫幣別').join('、')}，金額沒有加進來。` : ''}${state.demo ? '這是電腦編的示範資料。' : ''}`), h('div', { class: 'split' }, list, h('div', { class: 'result' }, pane, finish)));
+    fill(out, h('h2', {}, r.audit ? `可能已經付錯 ${cur}${fmtMoney(s.atRisk)}${unit}` : `先別付這 ${num(s.hold)} 筆，可能賠掉 ${cur}${fmtMoney(s.atRisk)}${unit}`), h('p', { class: 'soft' }, `這批共 ${cur}${fmtMoney(s.total)}${unit}，跟 ${num(s.history)} 筆以前的付款比過，花 ${(s.ms / 1000).toFixed(2)} 秒。${s.otherCur.length ? `另外有 ${s.otherCur.map((c) => c || '沒寫幣別').join('、')}，金額沒有加進來。` : ''}${state.demo ? '這是電腦編的示範資料。' : ''}`), firstTime(r), h('div', { class: 'split' }, list, h('div', { class: 'result' }, pane, finish)));
     out.querySelector('.result').style.marginTop = '0'; paint();
+  }
+
+  function firstTime(r) {
+    const l = r.firstTime.map((i) => r.rows[i]); if (!l.length) return '';
+    return h('details', { class: 'warn' }, h('summary', {}, `有 ${num(l.length)} 家是第一次付，付之前先查統一編號和帳號`), h('ul', {}, l.slice(0, 60).map((x) => h('li', {}, `${x.vendor}，${fmtMoney(x.amount)}`)), l.length > 60 ? h('li', {}, `還有 ${num(l.length - 60)} 家`) : ''));
   }
 
   function own() {

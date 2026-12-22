@@ -66,6 +66,10 @@ test('同一家一次很多則，收成一疊', () => {
   const l = Array.from({ length: 10 }, (_, i) => row({ inv: 'T' + (52000 + i * 137), amount: 50000 + i * 1311 })), r = scan([], [...l, ...l]);
   assert.equal(r.alerts.length, 10); assert.equal(r.stats.cards, 1);
 });
+test('第一次付的廠商會列出來，老廠商不會', () => {
+  const h = Array.from({ length: 8 }, (_, i) => row({ vendor: '老廠商' + '甲乙丙丁戊己庚辛'[i] + '工業', inv: 'H' + i * 7131, acct: '55' + i * 1017 })), r = scan(h, [row({ vendor: '從沒見過的顧問社', inv: 'N1', acct: '77' }), { ...h[0], inv: 'N2-8841', invDate: 20044 }]);
+  assert.deepEqual(r.firstTime.map((i) => r.rows[i].vendor), ['從沒見過的顧問社']);
+});
 test('空的、缺欄位、怪資料不會當掉', () => {
   assert.equal(scan([], []).alerts.length, 0);
   const x = row({ inv: '', invDate: null, payDate: null, acct: '', cur: '' }); scan([x, x], [x]); scan([], [row({ amount: 0 }), row({ amount: -5 })]);

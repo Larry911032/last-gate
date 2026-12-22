@@ -420,13 +420,16 @@ export function scan(history, run, { pack = DEFAULT_PACK } = {}) {
   for (const a of out.alerts) if (a.type === 'dup') push(per, ctx.cl[a.row] + '|' + a.level, a);
   for (const [k, l] of per) if (l.length >= 8) l.forEach((a, n) => { a.stack = k; a.stackSize = l.length; a.stackTop = n === 0; });
   const target = rows.filter(isTarget);
+  // 第一次付的廠商：不算有問題，但假廠商一定會出現在這份名單裡，所以列出來給人確認
+  const metBefore = new Set(rows.filter((r) => r.kind === 'history').map((r) => ctx.cl[r.i])), firstTime = new Map();
+  if (!audit && metBefore.size >= 5) for (const r of target) if (r.amount > 0 && !metBefore.has(ctx.cl[r.i])) firstTime.set(ctx.cl[r.i], r.i);
   // 不同幣別不能直接加，金額只加最常見的那一種，其他另外列
   const curs = new Map(); for (const r of target) curs.set(r.cur || '', (curs.get(r.cur || '') || 0) + 1);
   const main = [...curs].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
   const worst = new Map();
   for (const a of out.alerts) if (!worst.has(a.row)) worst.set(a.row, a);
   return {
-    rows, alerts: out.alerts, settled: out.settled, audit, pack: pack.id,
+    rows, alerts: out.alerts, firstTime: [...firstTime.values()], settled: out.settled, audit, pack: pack.id,
     stats: {
       history: history.length, run: run.length, checked: target.length,
       cur: main, otherCur: [...curs.keys()].filter((c) => c !== main),

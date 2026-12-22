@@ -5,21 +5,41 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:browser
+  deploy:
+    needs: test # 考題沒全過就不發布
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.d.outputs.page_url }}
+      url: ${{ steps.again.outputs.page_url || steps.once.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - id: d
+      - id: once
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # GitHub 偶爾會查不到剛上傳的檔案，等一下再試一次
+      - if: steps.once.outcome == 'failure'
+        run: sleep 30
+      - id: again
+        if: steps.once.outcome == 'failure'
         uses: actions/deploy-pages@v4
